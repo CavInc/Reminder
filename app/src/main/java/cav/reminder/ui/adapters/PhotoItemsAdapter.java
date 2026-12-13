@@ -43,6 +43,12 @@ public class PhotoItemsAdapter extends RecyclerView.Adapter<PhotoItemsAdapter.Vi
         return data.get(id);
     }
 
+    public void setData(ArrayList<String> photoFiles) {
+        data = photoFiles;
+        this.notifyDataSetChanged();
+    }
+
+
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
         private ImageView mPhoto;
         private OnClickImageListener mListener;

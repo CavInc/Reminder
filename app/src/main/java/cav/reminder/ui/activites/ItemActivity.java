@@ -85,6 +85,7 @@ public class ItemActivity extends BaseActivity implements View.OnClickListener {
         //mPhotoView =  findViewById(R.id.photo_item);
         //mPhotoView.setOnClickListener(this);
 
+
         mSaveButton.setOnClickListener(this);
         //setupToolbar(toolbar);
         setupToolBar();
@@ -92,6 +93,15 @@ public class ItemActivity extends BaseActivity implements View.OnClickListener {
         mRecyclerView = findViewById(R.id.photos_lv);
         LinearLayoutManager layoutManager = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
         mRecyclerView.setLayoutManager(layoutManager);
+
+        mLong.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+
+            @Override
+            public void onFocusChange(View v, boolean hasFocus) {
+                Log.d(TAG, "onFocusChange: " + hasFocus);
+                mRecyclerView.setVisibility(hasFocus ? GONE : VISIBLE);
+            }
+        });
 
         // Получили переданное значение
         mode = getIntent().getIntExtra(ConstantManager.MODE_RECORD,-1);
@@ -123,6 +133,8 @@ public class ItemActivity extends BaseActivity implements View.OnClickListener {
             mLong.setCursorVisible(false);
             mSaveButton.setText(R.string.close_button_txt);
         }
+
+
     }
 
     public void setupToolBar(){
@@ -422,7 +434,7 @@ public class ItemActivity extends BaseActivity implements View.OnClickListener {
                   //  insertProfileImage(mSelectedImage);
                     mPhotoFiles.add(mPhotoFile.toString());
                     //TODO Тут нужен показ всех иконок в карусели
-
+                    mPhotoItemsAdapter.setData(mPhotoFiles);
 
                     //mPhotoView.setVisibility(View.VISIBLE);
                     //mPhotoView.setImageBitmap(Func.getPicSize(mPhotoFile.toString(),600,400));
